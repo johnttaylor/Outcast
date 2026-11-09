@@ -226,8 +226,9 @@ def run( common_args, cmd_argv ):
             print("Virtual Adoption completed." )
             #utils.display_scm_message( 'umount', 'get-success-msg', common_args['--scm'] )
 
-        # Mark files as readonly
-        utils.set_tree_readonly( dstpkg )
+        # Mark files as readonly. Note: 'dstpkg' is not set for the 'update'
+        # command, so build the path from <dst> (which 'update' populates).
+        utils.set_tree_readonly( os.path.join( args['<dst>'], pkg ) )
 
         # Display parting message (if there is one)
         #utils.display_scm_message( 'mount', 'get-success-msg', common_args['--scm'] )

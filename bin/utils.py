@@ -182,13 +182,16 @@ def find_root( primary_scm_tool, verbose ):
     check_results( t, "ERROR: Failed find the root of the primary/local Repository" )
     return t[1].strip()
         
-# Sets/clears the 'readonly' bit/flag for the entire specified directory tree
+# Sets/clears the 'readonly' bit/flag for the entire specified directory tree.
+# Only the write permission bits are changed - all other permission bits (e.g.
+# the execute bits of scripts) are preserved.
 def set_tree_readonly( root, set_as_read_only = True ):
-    mode = stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH if set_as_read_only else stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH
+    write_bits = stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH
     for root,dirs,files in os.walk(root):
         for f in files:
             filename = os.path.join(root, f)
-            os.chmod(filename, mode)
+            mode     = stat.S_IMODE( os.stat(filename).st_mode )
+            os.chmod(filename, (mode & ~write_bits) if set_as_read_only else (mode | stat.S_IWUSR))
     
 
 # Copies only the files in the src-dir to the dst-dir
