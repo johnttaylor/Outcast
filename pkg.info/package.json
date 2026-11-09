@@ -21,13 +21,20 @@
   },
   "publish": {
     "current": {
-      "comment": "Deprecate the mount and umount commands",
-      "version": "2.3.0",
-      "date": "Fri Jan  2 20:37:59 2026",
-      "timestamp": 1767386279,
+      "comment": "Fix how permission bits are handled when adopting repos",
+      "version": "2.3.1",
+      "date": "Mon Nov  9 19:52:16 2026",
+      "timestamp": 1794253936,
       "changes": null
     },
     "history": [
+      {
+        "comment": "Deprecate the mount and umount commands",
+        "version": "2.3.0",
+        "date": "Fri Jan  2 20:37:59 2026",
+        "timestamp": 1767386279,
+        "changes": null
+      },
       {
         "comment": "Initial publication of Outcast as an Outcast repo",
         "version": "2.2.0",
