@@ -115,12 +115,6 @@ def run( common_args, cmd_argv ):
         if ( pkgobj == None ):
             sys.exit( f'ERROR: Refresh - package {pkg} does NOT exist' );
 
-        # Remove the current package version
-        cmd = f"orc.py {vopt} --primary-scm {common_args['--primary-scm']} --scm {common_args['--scm']} rm {pkg}"
-        t   = utils.run_shell( cmd, common_args['-v'] )
-        utils.check_results( t, f"ERROR: Failed to remove original package: {args['<repo>']}" )
-        json_dict = utils.load_package_file()
-     
         # setup for adopting a newer/different version
         args['readonly']        = None
         args['foreign']         = None
@@ -134,6 +128,18 @@ def run( common_args, cmd_argv ):
         except:
             args['--virtual']   = False
         args['<dst>']           = None if pkgobj['pkgtype'] == 'overlay' else pkgobj['parentDir']
+
+        # validate a valid tag was specified
+        cmd  = f'evie.py {vopt} --scm {common_args["--scm"]} copy --validate {args["<dst>"]} {args["<repo>"]} {args["<origin>"]} {args["<id>"]}'
+        t    = utils.run_shell( cmd, common_args['-v'] )
+        utils.check_results( t, "" )
+        
+        # Remove the current package version
+        cmd = f"orc.py {vopt} --primary-scm {common_args['--primary-scm']} --scm {common_args['--scm']} rm {pkg}"
+        t   = utils.run_shell( cmd, common_args['-v'] )
+        utils.check_results( t, f"ERROR: Failed to remove original package: {args['<repo>']}" )
+        json_dict = utils.load_package_file()
+     
         
     # The virtual adoption option forces a weak dependency
     if ( args['--virtual'] ):

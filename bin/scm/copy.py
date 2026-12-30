@@ -31,6 +31,8 @@ Options:
                      of this option in dependent on the <repo> SCM type.
     --force          Forces a true copy/clone to be created.  The default
                      behavior is SCM type specific.
+    --validate       Validates the copy repository arguments (<repo>, <origin>,
+                     <id>) without performing the actual copy.
                        
 Options:
     -h, --help       Display help for this command.
@@ -38,4 +40,7 @@ Options:
     
 Notes:
     o The command MUST be run in the root of the primary repository.
+    o The --validate option only checks that <repo>, <origin>, and <id> names 
+      a valid repo/branch/tag. It does not guarantee a copy will succeed later,
+      e.g. insufficient permissions to clone the repository.
 """
